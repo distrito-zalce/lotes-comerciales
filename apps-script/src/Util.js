@@ -96,8 +96,26 @@ function agregarPorEncabezados(h, obj) {
     const v = obj[k];
     fila[col - 1] = typeof v === 'string' && v !== '' ? `'${v}` : v;
   });
-  h.appendRow(fila);
-  return h.getLastRow();
+  // No se usa appendRow: la hoja trae casillas y listas hasta la fila 1000 y
+  // appendRow escribiría después de ellas (fila 1001). Se escribe en la primera
+  // fila con la columna A vacía, debajo del último dato real.
+  const total = h.getMaxRows();
+  const destino = primeraFilaLibre(h.getRange(1, 1, total, 1).getValues().map((f) => f[0]));
+  if (destino > total) h.insertRowsAfter(total, destino - total);
+  h.getRange(destino, 1, 1, ancho).setValues([fila]);
+  return destino;
+}
+
+/**
+ * Número de fila (1 = encabezado) donde va el siguiente registro: la que sigue
+ * a la última con la columna A llena. Pura, para probarla sin Google.
+ */
+function primeraFilaLibre(columnaA) {
+  let ultima = 1;
+  for (let i = columnaA.length - 1; i >= 1; i--) {
+    if (columnaA[i] !== '' && columnaA[i] !== null && columnaA[i] !== undefined) { ultima = i + 1; break; }
+  }
+  return ultima + 1;
 }
 
 function escribirCelda(h, fila, encabezado, valor) {

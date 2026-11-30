@@ -37,6 +37,15 @@ prueba('normalizarTelefono a E.164', () => {
   assert.equal(t(''), '');
 });
 
+prueba('primeraFilaLibre escribe debajo del último dato, no al final de la hoja', () => {
+  const f = g('primeraFilaLibre');
+  assert.equal(f(['lead_id']), 2);
+  assert.equal(f(['lead_id', 'DZ-1', 'DZ-2', '', '']), 4);
+  assert.equal(f(['lead_id', 'DZ-1', '', 'DZ-3', '', '']), 5);
+  assert.equal(f(['lead_id', ...Array(999).fill('')]), 2);
+  assert.equal(f(['lead_id', 'DZ-1', ...Array(997).fill(''), 'DZ-2']), 1001);
+});
+
 const base = {
   nombre: 'Ana Pérez', email: 'Ana@Ejemplo.com', telefono: '443 123 4567', lote: 'MZ 06 Lote 16',
   mensaje: 'Me interesa.', consentimiento: true, botcheck: '', t_render: 0,
