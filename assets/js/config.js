@@ -13,8 +13,8 @@
  *   grep -rn "wa.me/" --include=*.html .
  */
 
-/** México (52) + (55) 4499 6922. */
-export const WHATSAPP_NUMBER = '525544996922';
+/** México (52) + (443) 820 7025. */
+export const WHATSAPP_NUMBER = '524438207025';
 
 /** Texto con que se abre el chat cuando no hay un lote seleccionado. */
 export const WHATSAPP_DEFAULT_TEXT =

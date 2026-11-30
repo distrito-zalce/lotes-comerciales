@@ -49,10 +49,13 @@ dominio propio y HTTPS forzado.
   `5544996922`, sin el `52` de México. wa.me pide el número completo en formato
   internacional; con solo 10 dígitos lee el `55` inicial como el código de
   Brasil y el chat no abre. El número vive ahora en `assets/js/config.js`
-  (`WHATSAPP_NUMBER = '525544996922'`) y lo importan `ui.js` y `contact.js`. Los
+  (`WHATSAPP_NUMBER = '524438207025'`) y lo importan `ui.js` y `contact.js`. Los
   enlaces fijos del HTML no pueden importar un módulo y lo llevan escrito: si
   cambia el número, se cambia en `config.js` y en
   `grep -rn "wa.me/" --include=*.html .` (7 enlaces en 4 páginas).
+  **30-nov-2026:** el número de ventas cambió al celular exclusivo del proyecto,
+  +52 443 820 7025 (`524438207025`), el de las lonas; antes era un teléfono
+  personal.
 
 - [ ] **Falta el correo y el teléfono de ventas.** La columna lateral de
   `/contacto/` sale solo con WhatsApp porque **no existe en el repo ninguna
@@ -185,7 +188,7 @@ build); la clave real vive en `index.html`.
   (Servicios 2, Comercial 3, Habitacional 5, Mixto 16, Corporativo 22,
   Áreas verdes 1).
 - **WhatsApp, desde un celular:** el botón flotante, el CTA de la hoja lateral
-  y *Contáctanos* de la ficha deben abrir el chat con (55) 4499 6922 y el texto
+  y *Contáctanos* de la ficha deben abrir el chat con (443) 820 7025 y el texto
   ya escrito; el de la ficha, con el nombre del lote. Si WhatsApp dice que el
   número no es válido, a algún enlace le falta el `52`.
 - **Movimiento reducido:** DevTools → Rendering → *Emulate
