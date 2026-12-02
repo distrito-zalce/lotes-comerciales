@@ -45,4 +45,7 @@ jobs:
         run: npx -y firebase-tools@latest deploy --only hosting --project "${{ vars.FIREBASE_PROJECT_ID }}" --non-interactive
       - name: Vista previa del PR (7 días)
         if: github.event_name == 'pull_request'
+        # shell: bash explícito activa pipefail: sin él, un fallo de firebase-tools
+        # quedaría oculto por el tee y el job saldría en verde.
+        shell: bash
         run: npx -y firebase-tools@latest hosting:channel:deploy "pr-${{ github.event.pull_request.number }}" --expires 7d --project "${{ vars.FIREBASE_PROJECT_ID }}" --non-interactive | tee -a "$GITHUB_STEP_SUMMARY"
