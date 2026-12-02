@@ -8,6 +8,7 @@
       "**/node_modules/**",
       "**/*.md",
       "CNAME",
+      "gha-creds-*.json",
       "apps-script/**",
       "docs/**"
     ],

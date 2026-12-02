@@ -540,8 +540,10 @@ Cloud. Un repo nuevo con el mismo nombre tampoco podría hacerse pasar por este.
 `ignore` se sube. La lista excluye archivos y carpetas ocultos (`**/.*` **y**
 `**/.*/**`: el primero solo no excluye el contenido de `.git/`, y el deploy
 subiría el historial del repo), todos los `.md`, `CNAME`, `firebase.json`,
-`apps-script/` y `docs/`. Eso deja solo las 4 páginas y `assets/` (20 archivos
-en `main` al 25-nov-2026). **El log del deploy dice cuántos archivos encontró; si son muchos más,
+`gha-creds-*.json`, `apps-script/` y `docs/`. Eso deja solo las 4 páginas y
+`assets/` (24 archivos en `main` al 02-dic-2026). `gha-creds-*.json` es el
+archivo de credenciales que `google-github-actions/auth` escribe en la raíz del
+checkout: sin esa exclusión se publicaría en el sitio con el token del job. **El log del deploy dice cuántos archivos encontró; si son muchos más,
 revisa `ignore` antes de seguir.**
 
 **Rutas.** `trailingSlash: true` reproduce lo de GitHub Pages: `/contacto`
