@@ -90,11 +90,13 @@ function agregarPorEncabezados(h, obj) {
   const mapa = mapaEncabezados(h);
   const ancho = h.getLastColumn();
   const fila = new Array(ancho).fill('');
+  const textos = [];
   Object.keys(obj).forEach((k) => {
     const col = mapa[k];
     if (!col) return;
     const v = obj[k];
-    fila[col - 1] = typeof v === 'string' && v !== '' ? `'${v}` : v;
+    fila[col - 1] = v;
+    if (typeof v === 'string' && v !== '') textos.push(col);
   });
   // No se usa appendRow: la hoja trae casillas y listas hasta la fila 1000 y
   // appendRow escribiría después de ellas (fila 1001). Se escribe en la primera
@@ -102,6 +104,9 @@ function agregarPorEncabezados(h, obj) {
   const total = h.getMaxRows();
   const destino = primeraFilaLibre(h.getRange(1, 1, total, 1).getValues().map((f) => f[0]));
   if (destino > total) h.insertRowsAfter(total, destino - total);
+  // Formato de texto en las celdas de texto: así un teléfono "+52…", una fecha ISO
+  // o un "=…" del visitante se quedan como texto, sin apóstrofo visible.
+  textos.forEach((c) => h.getRange(destino, c).setNumberFormat('@'));
   h.getRange(destino, 1, 1, ancho).setValues([fila]);
   return destino;
 }
@@ -121,7 +126,9 @@ function primeraFilaLibre(columnaA) {
 function escribirCelda(h, fila, encabezado, valor) {
   const col = mapaEncabezados(h)[encabezado];
   if (!col) return;
-  h.getRange(fila, col).setValue(typeof valor === 'string' && valor !== '' ? `'${valor}` : valor);
+  const celda = h.getRange(fila, col);
+  if (typeof valor === 'string' && valor !== '') celda.setNumberFormat('@');
+  celda.setValue(valor);
 }
 
 function ahoraIso() {
