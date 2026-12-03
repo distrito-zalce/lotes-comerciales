@@ -1,13 +1,16 @@
 # Deploy del sitio a Firebase Hosting.
 #
 # - Push a main → canal "live" (producción en Firebase).
-# - Pull request del mismo repo → canal de vista previa de 7 días; la Action
-#   comenta la URL en el PR.
+# - Pull request del mismo repo → canal de vista previa "pr-<n>" de 7 días; la
+#   URL queda en el resumen del job.
+#
+# Autenticación con Workload Identity Federation, sin llaves: la organización de
+# Google Cloud prohíbe crear llaves de cuentas de servicio. GitHub entrega un
+# token OIDC de corta duración (por eso id-token: write) y Google lo cambia por
+# credenciales de la cuenta de servicio. Ver "Hosting en Firebase" en el README.
 #
 # Está apagado mientras no exista la variable FIREBASE_PROJECT_ID en el repo
-# (Settings → Secrets and variables → Actions → Variables). Así este archivo se
-# puede fusionar antes de que exista el proyecto de Firebase sin que falle nada.
-# Activación: ver "Hosting en Firebase" en el README.
+# (Settings → Secrets and variables → Actions → Variables).
 
 name: Firebase Hosting
 
@@ -18,12 +21,11 @@ on:
 
 permissions:
   contents: read
-  checks: write
-  pull-requests: write
+  id-token: write
 
 jobs:
   deploy:
-    # Los PR de forks no reciben secretos: sin este filtro fallarían.
+    # Los PR de forks no reciben el token OIDC del repo: sin este filtro fallarían.
     if: >-
       vars.FIREBASE_PROJECT_ID != '' &&
       (github.event_name == 'push' ||
@@ -31,10 +33,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: FirebaseExtended/action-hosting-deploy@v0
+      - uses: google-github-actions/auth@v2
         with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          projectId: ${{ vars.FIREBASE_PROJECT_ID }}
-          channelId: ${{ github.event_name == 'push' && 'live' || '' }}
-          expires: 7d
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Deploy a producción
+        if: github.event_name == 'push'
+        run: npx -y firebase-tools@latest deploy --only hosting --project "${{ vars.FIREBASE_PROJECT_ID }}" --non-interactive
+      - name: Vista previa del PR (7 días)
+        if: github.event_name == 'pull_request'
+        # shell: bash explícito activa pipefail: sin él, un fallo de firebase-tools
+        # quedaría oculto por el tee y el job saldría en verde.
+        shell: bash
+        run: npx -y firebase-tools@latest hosting:channel:deploy "pr-${{ github.event.pull_request.number }}" --expires 7d --project "${{ vars.FIREBASE_PROJECT_ID }}" --non-interactive | tee -a "$GITHUB_STEP_SUMMARY"

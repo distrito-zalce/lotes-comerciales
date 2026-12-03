@@ -79,6 +79,13 @@ dominio propio y HTTPS forzado.
 
 ## Decisiones
 
+- **02-dic-2026 · El deploy a Firebase usa Workload Identity Federation, sin
+  llaves.** La organización de Google Cloud prohíbe crear llaves de cuentas de
+  servicio y se decidió mantener esa política en lugar de abrir una excepción
+  para el proyecto. GitHub Actions se autentica con un token de corta duración;
+  el repo guarda solo variables, ningún secreto de Google. El proveedor confía
+  en el `repository_id` 1218269251 para que el deploy sobreviva a la
+  transferencia del repo. Ver "Hosting en Firebase".
 - **26-nov-2026 · El formulario se queda en Apps Script** (no en Google
   Forms) y Web3Forms se retira: `BACKEND_URL` apunta a la implementación web y
   el `action` del formulario a `<BACKEND_URL>?action=lead`. Esto reemplaza lo
@@ -248,7 +255,7 @@ build); la clave real vive en `index.html`.
 ```
 firebase.json           Hosting en Firebase: qué se publica, encabezados, rutas
 .github/workflows/
-  firebase-hosting.yml  Deploy a Firebase (apagado hasta configurarlo)
+  firebase-hosting.yml  Deploy a Firebase con Workload Identity Federation
 index.html              Portada: marcado + cargador de Google Maps
 aviso-de-privacidad/
   index.html            Aviso de privacidad — la carpeta ES la ruta pública
@@ -500,19 +507,43 @@ desde `/contacto/`, que vive un nivel más abajo: con rutas relativas al documen
 el formulario habría pedido `/contacto/assets/predios-Tres-Marias.kml` y recibido
 un 404.
 
-### Hosting en Firebase (preparado, sin activar)
+### Hosting en Firebase
 
-El sitio se sigue publicando con GitHub Pages. `firebase.json` y
-`.github/workflows/firebase-hosting.yml` dejan listo el cambio a Firebase
-Hosting, pero **no hacen nada** mientras el repo no tenga la variable
-`FIREBASE_PROJECT_ID`.
+El dominio se sigue sirviendo desde GitHub Pages hasta que se muevan los
+registros DNS. Mientras tanto, `.github/workflows/firebase-hosting.yml` publica
+cada push a `main` en `distrito-zalce.web.app` y cada PR del repo en un canal de
+vista previa `pr-<n>` de 7 días (la URL queda en el resumen del job). El
+workflow **no hace nada** si el repo no tiene la variable `FIREBASE_PROJECT_ID`.
+
+**Autenticación: Workload Identity Federation, sin llaves.** La organización de
+Google Cloud de distritozalce.com prohíbe crear llaves de cuentas de servicio
+(`constraints/iam.managed.disableServiceAccountKeyCreation`), así que no hay
+secreto `FIREBASE_SERVICE_ACCOUNT` y `firebase init hosting:github` no sirve
+(falla al crear la llave). En su lugar, el job pide a GitHub un token OIDC de
+corta duración (`permissions: id-token: write`), `google-github-actions/auth` lo
+cambia por credenciales de la cuenta de servicio y `firebase-tools` las usa.
+El repo solo tiene tres **variables** (no secretos) de Actions:
+
+| Variable | Valor |
+|---|---|
+| `GCP_WIF_PROVIDER` | `projects/767298075831/locations/global/workloadIdentityPools/github/providers/lotes-comerciales` |
+| `GCP_SERVICE_ACCOUNT` | `github-action-1218269251@distrito-zalce.iam.gserviceaccount.com` |
+| `FIREBASE_PROJECT_ID` | `distrito-zalce` |
+
+La condición del proveedor de identidades acepta solo tokens con
+`repository_id` **1218269251** (el ID numérico de este repo), no el nombre
+`dueño/repo`: el ID no cambia cuando el repo se transfiera a la organización de
+GitHub de la empresa, así que el deploy sigue funcionando sin tocar Google
+Cloud. Un repo nuevo con el mismo nombre tampoco podría hacerse pasar por este.
 
 **Qué se publica.** Como `public` es la raíz del repo, todo lo que no esté en
 `ignore` se sube. La lista excluye archivos y carpetas ocultos (`**/.*` **y**
 `**/.*/**`: el primero solo no excluye el contenido de `.git/`, y el deploy
 subiría el historial del repo), todos los `.md`, `CNAME`, `firebase.json`,
-`apps-script/` y `docs/`. Eso deja solo las 4 páginas y `assets/` (20 archivos
-en `main` al 25-nov-2026). **El log del deploy dice cuántos archivos encontró; si son muchos más,
+`gha-creds-*.json`, `apps-script/` y `docs/`. Eso deja solo las 4 páginas y
+`assets/` (24 archivos en `main` al 02-dic-2026). `gha-creds-*.json` es el
+archivo de credenciales que `google-github-actions/auth` escribe en la raíz del
+checkout: sin esa exclusión se publicaría en el sitio con el token del job. **El log del deploy dice cuántos archivos encontró; si son muchos más,
 revisa `ignore` antes de seguir.**
 
 **Rutas.** `trailingSlash: true` reproduce lo de GitHub Pages: `/contacto`
@@ -527,12 +558,12 @@ Firebase limpia su CDN en cada deploy.
 
 1. Crear el proyecto con la cuenta de administración, en plan Blaze, con
    alertas de presupuesto.
-2. Crear una cuenta de servicio con permiso de deploy de Hosting y agregar su
-   llave JSON como secreto del repo `FIREBASE_SERVICE_ACCOUNT`
-   (`firebase init hosting:github` lo hace solo).
-3. Agregar la variable del repo `FIREBASE_PROJECT_ID`. Desde ese momento, cada
-   push a `main` publica en `<proyecto>.web.app` y cada PR recibe una URL de
-   vista previa.
+2. Crear la cuenta de servicio con permiso de deploy de Hosting, el pool de
+   Workload Identity con su proveedor de GitHub (condición por `repository_id`)
+   y permitir que ese proveedor actúe como la cuenta de servicio.
+3. Agregar las tres variables del repo de la tabla de arriba. Desde ese
+   momento, cada push a `main` publica en `<proyecto>.web.app` y cada PR recibe
+   una URL de vista previa.
 4. Agregar a los referrers de la clave de Maps `https://<proyecto>.web.app/*` y
    `https://<proyecto>--*.web.app/*` (vistas previas).
 5. Probar en `<proyecto>.web.app` con la lista "Qué revisar al probar un
