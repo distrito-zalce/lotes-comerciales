@@ -151,23 +151,33 @@ Eso **no es un bug del código**, es configuración de Google Cloud.
 > navegador se protege **únicamente** con *Restricciones de sitios web
 > (HTTP referrers)*.
 
-En *Google Cloud Console → APIs & Services → Credentials → (la clave)*:
+**Dónde vive la clave.** Desde el 03-dic-2026 es la clave **"Distrito Zalce —
+sitio web"** del proyecto de Google Cloud `distrito-zalce`, a nombre de
+`admin@distritozalce.com` (*APIs y servicios → Credenciales*). La anterior
+estaba en una cuenta personal.
 
 **1. Restricciones de aplicación → Sitios web.** Hay que dar la cadena
-completa, incluido el puerto:
+completa, incluido el puerto. Hoy tiene estos 4:
 
 ```
+*.distritozalce.com/*
 https://distritozalce.com/*
 https://www.distritozalce.com/*
-http://localhost:3000/*
-http://127.0.0.1:3000/*
+https://distrito-zalce.web.app/*
 ```
 
-Agrega una línea por cada puerto de desarrollo que uses (`:8099`, `:5173`…);
-los comodines no cubren el puerto.
+No incluye `localhost` ni `127.0.0.1`: en local el mapa da
+`RefererNotAllowedMapError`. Para probar el mapa en local, agrega la línea de tu
+puerto (`http://127.0.0.1:8099/*`; los comodines no cubren el puerto) y quítala
+al terminar.
 
-**2. Restricciones de API →** solo *Maps JavaScript API*. Si se conserva el
-botón "Ver en 3D", agrega también *Map Tiles API*.
+**Vistas previas de PR (`distrito-zalce--pr-<n>-….web.app`): el mapa no
+carga.** Google no admite comodines a la mitad del dominio, así que
+`https://distrito-zalce--*.web.app/*` no es válido. Si hace falta probar el mapa
+en una vista previa, agrega su URL exacta a la clave y quítala después.
+
+**2. Restricciones de API →** las 3 que usa el sitio: *Maps JavaScript API*,
+*Map Tiles API* (botón "Ver en 3D") y *Maps Elevation API*.
 
 **3. Cuotas y presupuesto.** En *Google Maps Platform → Quotas* pon un tope
 diario de cargas de mapa, y una alerta de presupuesto en la cuenta de
@@ -564,8 +574,9 @@ Firebase limpia su CDN en cada deploy.
 3. Agregar las tres variables del repo de la tabla de arriba. Desde ese
    momento, cada push a `main` publica en `<proyecto>.web.app` y cada PR recibe
    una URL de vista previa.
-4. Agregar a los referrers de la clave de Maps `https://<proyecto>.web.app/*` y
-   `https://<proyecto>--*.web.app/*` (vistas previas).
+4. Agregar a los referrers de la clave de Maps `https://<proyecto>.web.app/*`
+   (las vistas previas no se pueden cubrir con comodín: ver "Clave de Google
+   Maps").
 5. Probar en `<proyecto>.web.app` con la lista "Qué revisar al probar un
    cambio". Solo después se mueve el dominio (registros DNS en Namecheap).
 
