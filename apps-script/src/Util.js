@@ -95,8 +95,12 @@ function agregarPorEncabezados(h, obj) {
     const col = mapa[k];
     if (!col) return;
     const v = obj[k];
-    fila[col - 1] = v;
-    if (typeof v === 'string' && v !== '') textos.push(col);
+    if (typeof v === 'string' && v !== '') {
+      // Los textos no van en setValues: un "=1+1" se guardaría como fórmula.
+      textos.push({ col, valor: v });
+    } else {
+      fila[col - 1] = v;
+    }
   });
   // No se usa appendRow: la hoja trae casillas y listas hasta la fila 1000 y
   // appendRow escribiría después de ellas (fila 1001). Se escribe en la primera
@@ -106,8 +110,11 @@ function agregarPorEncabezados(h, obj) {
   if (destino > total) h.insertRowsAfter(total, destino - total);
   // Formato de texto en las celdas de texto: así un teléfono "+52…", una fecha ISO
   // o un "=…" del visitante se quedan como texto, sin apóstrofo visible.
-  textos.forEach((c) => h.getRange(destino, c).setNumberFormat('@'));
+  textos.forEach((t) => h.getRange(destino, t.col).setNumberFormat('@'));
   h.getRange(destino, 1, 1, ancho).setValues([fila]);
+  // El formato de texto no basta: la API sigue leyendo un "=…" como fórmula.
+  // Un valor de texto enriquecido siempre se guarda como texto literal.
+  textos.forEach((t) => escribirTextoLiteral(h.getRange(destino, t.col), t.valor));
   return destino;
 }
 
@@ -127,8 +134,17 @@ function escribirCelda(h, fila, encabezado, valor) {
   const col = mapaEncabezados(h)[encabezado];
   if (!col) return;
   const celda = h.getRange(fila, col);
-  if (typeof valor === 'string' && valor !== '') celda.setNumberFormat('@');
+  if (typeof valor === 'string' && valor !== '') {
+    celda.setNumberFormat('@');
+    escribirTextoLiteral(celda, valor);
+    return;
+  }
   celda.setValue(valor);
+}
+
+/** Escribe un texto tal cual, sin que la hoja lo interprete (fórmula, fecha, número). */
+function escribirTextoLiteral(celda, texto) {
+  celda.setRichTextValue(SpreadsheetApp.newRichTextValue().setText(texto).build());
 }
 
 function ahoraIso() {

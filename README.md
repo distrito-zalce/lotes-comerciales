@@ -79,6 +79,11 @@ dominio propio y HTTPS forzado.
 
 ## Decisiones
 
+- **07-dic-2026 · Los textos del visitante se escriben como texto literal en la
+  hoja.** El formato de texto (`@`) no impedía que un nombre como `=1+1` se
+  guardara como fórmula. Ahora `Util.js` escribe cada texto con un valor de texto
+  enriquecido, que la hoja nunca interpreta. Aplica a todos los campos de texto de
+  Leads y Clics.
 - **02-dic-2026 · El deploy a Firebase usa Workload Identity Federation, sin
   llaves.** La organización de Google Cloud prohíbe crear llaves de cuentas de
   servicio y se decidió mantener esa política en lugar de abrir una excepción
