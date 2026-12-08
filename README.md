@@ -79,6 +79,14 @@ dominio propio y HTTPS forzado.
 
 ## Decisiones
 
+- **08-dic-2026 · El repo pasó a la organización de GitHub `distrito-zalce`.**
+  Ahora es `distrito-zalce/lotes-comerciales` (antes
+  `jbsolorzano/lotes-comerciales`). Conserva su `repository_id` 1218269251, así
+  que el deploy a Firebase no necesitó cambios en Google Cloud, y las tres
+  variables de Actions se conservaron. El botón Publicar de la hoja usa un token
+  *fine-grained* nuevo cuyo dueño de recursos es la organización (solo este
+  repo, Contents: Read and write, vence el 08-dic-2027), y la propiedad
+  `GITHUB_REPO` del script cambió a `distrito-zalce/lotes-comerciales`.
 - **07-dic-2026 · Los textos del visitante se escriben como texto literal en la
   hoja.** El formato de texto (`@`) no impedía que un nombre como `=1+1` se
   guardara como fórmula. Ahora `Util.js` escribe cada texto con un valor de texto
@@ -100,7 +108,7 @@ dominio propio y HTTPS forzado.
   operación y el backend quedaron a nombre de `admin@`, y la aplicación web se
   ejecuta como esa cuenta; `ventas@` recibe los avisos. El repo se configura
   con la cuenta de quien lo mantiene y al final se transfiere a una
-  organización de GitHub de la empresa.
+  organización de GitHub de la empresa (hecho el 08-dic-2026).
 - **25-nov-2026 · Google Workspace con una sola cuenta,
   `ventas@distritozalce.com`,** con control total de quien administra el sitio.
   Se recomendó una cuenta `admin@` aparte (lo estándar) y se decidió no crearla.
@@ -547,9 +555,9 @@ El repo solo tiene tres **variables** (no secretos) de Actions:
 
 La condición del proveedor de identidades acepta solo tokens con
 `repository_id` **1218269251** (el ID numérico de este repo), no el nombre
-`dueño/repo`: el ID no cambia cuando el repo se transfiera a la organización de
-GitHub de la empresa, así que el deploy sigue funcionando sin tocar Google
-Cloud. Un repo nuevo con el mismo nombre tampoco podría hacerse pasar por este.
+`dueño/repo`: el ID no cambió cuando el repo se transfirió a la organización
+`distrito-zalce` (08-dic-2026), así que el deploy siguió funcionando sin tocar
+Google Cloud. Un repo nuevo con el mismo nombre tampoco podría hacerse pasar por este.
 
 **Qué se publica.** Como `public` es la raíz del repo, todo lo que no esté en
 `ignore` se sube. La lista excluye archivos y carpetas ocultos (`**/.*` **y**

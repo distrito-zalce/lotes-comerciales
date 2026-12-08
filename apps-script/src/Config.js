@@ -8,7 +8,7 @@
  *   SITE_URL          https://distritozalce.com (sin "/" al final)
  *   VENTAS_EMAIL      buzón que recibe el aviso de cada lead
  *   ALERT_EMAIL       quien recibe las alertas técnicas
- *   GITHUB_REPO       jbsolorzano/lotes-comerciales
+ *   GITHUB_REPO       distrito-zalce/lotes-comerciales
  *   GITHUB_BRANCH     main
  *   GITHUB_TOKEN      token de grano fino: solo este repo, permiso Contents
  *   CAPTCHA_PROVIDER  turnstile | recaptcha | (vacío = sin captcha)
