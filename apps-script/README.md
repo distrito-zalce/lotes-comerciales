@@ -79,7 +79,7 @@ Requiere Node 18+ y clasp 3: `npm install -g @google/clasp` (probado con
 | `SITE_URL` | `https://distritozalce.com` | Sí |
 | `VENTAS_EMAIL` | `ventas@distritozalce.com` | Sí |
 | `ALERT_EMAIL` | el correo de soporte técnico | Sí |
-| `GITHUB_REPO` | `jbsolorzano/lotes-comerciales` | Para publicar |
+| `GITHUB_REPO` | `distrito-zalce/lotes-comerciales` | Para publicar |
 | `GITHUB_BRANCH` | `main` | Para publicar |
 | `GITHUB_TOKEN` | token de grano fino | Para publicar |
 | `CAPTCHA_PROVIDER` | `turnstile` o `recaptcha` | No (vacío = sin captcha) |
