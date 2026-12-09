@@ -4,8 +4,9 @@ Lotes Distrito Zalce — sitio estático con un explorador de lotes sobre Google
 
 No hay build ni dependencias: el sitio se publica tal cual con `git push`.
 
-**Producción:** <https://distritozalce.com/> — GitHub Pages desde `main:/`, con
-dominio propio y HTTPS forzado.
+**Producción:** <https://distritozalce.com/> — Firebase Hosting (proyecto
+`distrito-zalce`), publicado por GitHub Actions en cada push a `main`. Ver
+[Hosting en Firebase](#hosting-en-firebase).
 
 ---
 
@@ -79,6 +80,10 @@ dominio propio y HTTPS forzado.
 
 ## Decisiones
 
+- **09-dic-2026 · Se apaga GitHub Pages y se borra `CNAME`.** Desde el 03-dic
+  el dominio apunta a Firebase Hosting y GitHub Pages solo quedaba como
+  respaldo; se adelantó su retiro (estaba previsto para el 10-dic) una vez que
+  el deploy desde la organización salió en verde en producción.
 - **08-dic-2026 · El repo pasó a la organización de GitHub `distrito-zalce`.**
   Ahora es `distrito-zalce/lotes-comerciales` (antes
   `jbsolorzano/lotes-comerciales`). Conserva su `repository_id` 1218269251, así
@@ -316,7 +321,8 @@ DESIGN.md               Tokens de diseño y guía de estilo
 
 ### Páginas y rutas
 
-No hay router: **en GitHub Pages una carpeta con `index.html` es una ruta.**
+No hay router: **una carpeta con `index.html` es una ruta** (Firebase Hosting
+lo sirve así, como antes GitHub Pages).
 `aviso-de-privacidad/index.html` se sirve en `/aviso-de-privacidad/`, y
 `/aviso-de-privacidad` (sin barra) recibe un 301 a la versión con barra. Lo mismo
 vale para `/contacto/` y `/contacto/gracias/`. Para agregar otra página basta con
@@ -532,8 +538,8 @@ un 404.
 
 ### Hosting en Firebase
 
-El dominio se sigue sirviendo desde GitHub Pages hasta que se muevan los
-registros DNS. Mientras tanto, `.github/workflows/firebase-hosting.yml` publica
+Desde el 03-dic-2026 el dominio se sirve desde Firebase (GitHub Pages se apagó
+el 09-dic-2026). `.github/workflows/firebase-hosting.yml` publica
 cada push a `main` en `distrito-zalce.web.app` y cada PR del repo en un canal de
 vista previa `pr-<n>` de 7 días (la URL queda en el resumen del job). El
 workflow **no hace nada** si el repo no tiene la variable `FIREBASE_PROJECT_ID`.
