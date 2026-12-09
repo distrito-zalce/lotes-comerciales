@@ -38,7 +38,7 @@ Si un job sale en rojo o algo falla y no es obvio por qué, no improvises arregl
 - **Configuración sensible** (solo con Bernardo):
   - `assets/js/config.js`: `BACKEND_URL`. `ATRIBUCION_ACTIVA` sigue la regla de medición de abajo. El número de WhatsApp sí se puede cambiar si él lo pide.
   - La llave de Google Maps en `index.html`.
-  - `firebase.json`, `.github/workflows/`, `CNAME`.
+  - `firebase.json`, `.github/workflows/`.
   - Registros DNS en Namecheap, Firebase, Google Cloud y Google Workspace.
 - **Medición y anuncios** (Google Analytics, GTM, Meta Pixel, Conversions API, UTM y la atribución con `ATRIBUCION_ACTIVA`): no se tocan hasta que se revise el aviso de privacidad. Cuando el administrador confirme que el aviso ya se revisó, esta regla deja de aplicar y él puede pedirte que los configures con el mismo flujo de vista previa y visto bueno; antes de empezar, pídele el plan de medición que preparó Bernardo (eventos, UTM y atribución) y síguelo.
 - Nunca `git push --force`, nunca reescribir el historial, nunca guardar contraseñas, tokens o llaves privadas en el repo.
