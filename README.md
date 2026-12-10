@@ -575,8 +575,8 @@ archivo de credenciales que `google-github-actions/auth` escribe en la raíz del
 checkout: sin esa exclusión se publicaría en el sitio con el token del job. **El log del deploy dice cuántos archivos encontró; si son muchos más,
 revisa `ignore` antes de seguir.**
 
-**Rutas.** `trailingSlash: true` reproduce lo de GitHub Pages: `/contacto`
-redirige con 301 a `/contacto/`.
+**Rutas.** `trailingSlash: true` hace que `/contacto`
+redirija con 301 a `/contacto/` (igual que hacía antes GitHub Pages).
 
 **Caché.** HTML, JS y JSON (incluido `lotes-data.json`) con `max-age=300`: un
 cambio se ve en máximo 5 minutos, y como los módulos JS no llevan hash en el
