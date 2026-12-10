@@ -312,7 +312,7 @@ assets/
     nav.js              Navegación, menú móvil, botón flotante; importa attribution.js y whatsapp.js
   lotes-data.json       Datos comerciales por lote (63 registros)
   predios-Tres-Marias.kml  Geometría por lote (49 placemarks)
-  predios-overview.mp4  Video del hero (~5 MB, 33 s, ~1.2 Mbps, faststart)
+  predios-overview.mp4  Video del hero (~4.9 MB, 16.6 s, 1920×1080, sin audio, faststart)
   hero-poster.jpg       Póster del video
   WhatsApp.svg
 apps-script/            Backend en Apps Script: formulario, clics a WhatsApp y publicación (ver su README)
