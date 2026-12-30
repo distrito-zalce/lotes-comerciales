@@ -45,16 +45,16 @@
     "manzana": 6, "lote": 15, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 5540.91, "precio_por_m2": null, "valor_final": null, "estado": "VENDIDO"
   },
   "mz06L16": {
-    "manzana": 6, "lote": 16, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 4841.69, "precio_por_m2": 4000, "valor_final": 19366760, "estado": "DISPONIBLE"
+    "manzana": 6, "lote": 16, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 4841.69, "precio_por_m2": 3000, "valor_final": 14525070, "estado": "DISPONIBLE"
   },
   "mz06L17": {
-    "manzana": 6, "lote": 17, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 4841.67, "precio_por_m2": 4000, "valor_final": 19366680, "estado": "DISPONIBLE"
+    "manzana": 6, "lote": 17, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 4841.67, "precio_por_m2": 3000, "valor_final": 14525010, "estado": "DISPONIBLE"
   },
   "mz06L18": {
-    "manzana": 6, "lote": 18, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 4841.67, "precio_por_m2": 4000, "valor_final": 19366680, "estado": "DISPONIBLE"
+    "manzana": 6, "lote": 18, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 4841.67, "precio_por_m2": 3000, "valor_final": 14525010, "estado": "DISPONIBLE"
   },
   "mz06L19": {
-    "manzana": 6, "lote": 19, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 4841.69, "precio_por_m2": 4000, "valor_final": 19366760, "estado": "DISPONIBLE"
+    "manzana": 6, "lote": 19, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 4841.69, "precio_por_m2": 3000, "valor_final": 14525070, "estado": "DISPONIBLE"
   },
   "mz06L20": {
     "manzana": 6, "lote": 20, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 3119, "precio_por_m2": null, "valor_final": null, "estado": "VENDIDO"
@@ -72,7 +72,7 @@
     "manzana": 6, "lote": 25, "uso_suelo": "HABITACIONAL DENSIDAD MEDIA", "superficie_m2": 10309.3, "precio_por_m2": 2500, "valor_final": 25773250, "estado": "DISPONIBLE"
   },
   "mz06L26": {
-    "manzana": 6, "lote": 26, "uso_suelo": "HABITACIONAL DENSIDAD MEDIA", "superficie_m2": 10109.24, "precio_por_m2": 2500, "valor_final": 25272100, "estado": "DISPONIBLE"
+    "manzana": 6, "lote": 26, "uso_suelo": "HABITACIONAL DENSIDAD MEDIA", "superficie_m2": 10109.24, "precio_por_m2": 2500, "valor_final": 25273100, "estado": "DISPONIBLE"
   },
   "mz06L27": {
     "manzana": 6, "lote": 27, "uso_suelo": "MIXTO", "superficie_m2": 1613.13, "precio_por_m2": null, "valor_final": null, "estado": "VENDIDO"
@@ -96,16 +96,16 @@
     "manzana": 7, "lote": 9, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 2125.95, "precio_por_m2": null, "valor_final": null, "estado": "VENDIDO"
   },
   "mz07L10": {
-    "manzana": 7, "lote": 10, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 2199.87, "precio_por_m2": 4000, "valor_final": 8799480, "estado": "DISPONIBLE"
+    "manzana": 7, "lote": 10, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 2199.87, "precio_por_m2": 4500, "valor_final": 9899415, "estado": "DISPONIBLE"
   },
   "mz07L11": {
-    "manzana": 7, "lote": 11, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 2429.11, "precio_por_m2": 4000, "valor_final": 9716440, "estado": "DISPONIBLE"
+    "manzana": 7, "lote": 11, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 2429.11, "precio_por_m2": 4500, "valor_final": 10930995, "estado": "DISPONIBLE"
   },
   "mz07L12": {
-    "manzana": 7, "lote": 12, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 2729.34, "precio_por_m2": 4000, "valor_final": 10917360, "estado": "DISPONIBLE"
+    "manzana": 7, "lote": 12, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 2729.34, "precio_por_m2": 4500, "valor_final": 12282030, "estado": "DISPONIBLE"
   },
   "mz07L13": {
-    "manzana": 7, "lote": 13, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 3244.03, "precio_por_m2": 4000, "valor_final": 12976120, "estado": "DISPONIBLE"
+    "manzana": 7, "lote": 13, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 3244.03, "precio_por_m2": 4500, "valor_final": 14598135, "estado": "DISPONIBLE"
   },
   "mz07L14": {
     "manzana": 7, "lote": 14, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 3923.45, "precio_por_m2": null, "valor_final": null, "estado": "VENDIDO"
@@ -114,13 +114,13 @@
     "manzana": 8, "lote": 1, "uso_suelo": "ÁREAS VERDES", "superficie_m2": 5538.05, "precio_por_m2": null, "valor_final": null, "estado": "DESARROLLO HERSO"
   },
   "mz08L02": {
-    "manzana": 8, "lote": 2, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 25006.8, "precio_por_m2": 2500, "valor_final": 62517000, "estado": "DISPONIBLE"
+    "manzana": 8, "lote": 2, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 25006.8, "precio_por_m2": 3500, "valor_final": 87523800, "estado": "DISPONIBLE"
   },
   "mz08L03": {
-    "manzana": 8, "lote": 3, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 16543.83, "precio_por_m2": 2500, "valor_final": 41359575, "estado": "DISPONIBLE"
+    "manzana": 8, "lote": 3, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 16543.83, "precio_por_m2": 3500, "valor_final": 57903405, "estado": "DISPONIBLE"
   },
   "mz08L04": {
-    "manzana": 8, "lote": 4, "uso_suelo": "MIXTO", "superficie_m2": 16815.2, "precio_por_m2": 2500, "valor_final": 41359575, "estado": "DISPONIBLE"
+    "manzana": 8, "lote": 4, "uso_suelo": "MIXTO", "superficie_m2": 16815.2, "precio_por_m2": 2500, "valor_final": 42038000, "estado": "DISPONIBLE"
   },
   "mz08L05": {
     "manzana": 8, "lote": 5, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 37500.88, "precio_por_m2": null, "valor_final": null, "estado": "VENDIDO"
@@ -129,13 +129,13 @@
     "manzana": 9, "lote": 1, "uso_suelo": "COMERCIAL", "superficie_m2": 212.48, "precio_por_m2": 3000, "valor_final": 637440, "estado": "DISPONIBLE"
   },
   "mz10L01": {
-    "manzana": 10, "lote": 1, "uso_suelo": "MIXTO", "superficie_m2": 14193.76, "precio_por_m2": 2500, "valor_final": 42581280, "estado": "DISPONIBLE"
+    "manzana": 10, "lote": 1, "uso_suelo": "MIXTO", "superficie_m2": 14193.76, "precio_por_m2": null, "valor_final": null, "estado": "DESARROLLO HERSO"
   },
   "mz10L02": {
-    "manzana": 10, "lote": 2, "uso_suelo": "MIXTO", "superficie_m2": 16862.02, "precio_por_m2": 2500, "valor_final": 42155050, "estado": "DISPONIBLE"
+    "manzana": 10, "lote": 2, "uso_suelo": "MIXTO", "superficie_m2": 16862.02, "precio_por_m2": null, "valor_final": null, "estado": "DESARROLLO HERSO"
   },
   "mz11L01": {
-    "manzana": 11, "lote": 1, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 9017.96, "precio_por_m2": 3000, "valor_final": 27053880, "estado": "DISPONIBLE"
+    "manzana": 11, "lote": 1, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 9017.96, "precio_por_m2": null, "valor_final": null, "estado": "DESARROLLO HERSO"
   },
   "mz11L02": {
     "manzana": 11, "lote": 2, "uso_suelo": "COMERCIAL (OFICINAS CORPORATIVAS)", "superficie_m2": 5098.36, "precio_por_m2": null, "valor_final": null, "estado": "VENDIDO"
@@ -150,25 +150,25 @@
     "manzana": 13, "lote": 3, "uso_suelo": "MIXTO", "superficie_m2": 7308.6, "precio_por_m2": 2500, "valor_final": 18271500, "estado": "DISPONIBLE"
   },
   "mz14L01": {
-    "manzana": 14, "lote": 1, "uso_suelo": "MIXTO", "superficie_m2": 4940.5, "precio_por_m2": 2500, "valor_final": 12351250, "estado": "DISPONIBLE"
+    "manzana": 14, "lote": 1, "uso_suelo": "MIXTO", "superficie_m2": 4940.5, "precio_por_m2": 4500, "valor_final": 22232250, "estado": "DISPONIBLE"
   },
   "mz14L02": {
-    "manzana": 14, "lote": 2, "uso_suelo": "MIXTO", "superficie_m2": 7233.17, "precio_por_m2": 2500, "valor_final": 18082925, "estado": "DISPONIBLE"
+    "manzana": 14, "lote": 2, "uso_suelo": "MIXTO", "superficie_m2": 7233.17, "precio_por_m2": null, "valor_final": null, "estado": "NEGOCIACION"
   },
   "mz14L03": {
-    "manzana": 14, "lote": 3, "uso_suelo": "MIXTO", "superficie_m2": 9491.9, "precio_por_m2": 2500, "valor_final": 23729750, "estado": "DISPONIBLE"
+    "manzana": 14, "lote": 3, "uso_suelo": "MIXTO", "superficie_m2": 9491.9, "precio_por_m2": 4500, "valor_final": 42713550, "estado": "DISPONIBLE"
   },
   "mz14L04": {
-    "manzana": 14, "lote": 4, "uso_suelo": "MIXTO", "superficie_m2": 11110.56, "precio_por_m2": 2500, "valor_final": 27776400, "estado": "DISPONIBLE"
+    "manzana": 14, "lote": 4, "uso_suelo": "MIXTO", "superficie_m2": 11110.56, "precio_por_m2": 4500, "valor_final": 49997520, "estado": "DISPONIBLE"
   },
   "mz14L05": {
-    "manzana": 14, "lote": 5, "uso_suelo": "MIXTO", "superficie_m2": 8633, "precio_por_m2": 2500, "valor_final": 21582500, "estado": "DISPONIBLE"
+    "manzana": 14, "lote": 5, "uso_suelo": "MIXTO", "superficie_m2": 8633, "precio_por_m2": 4500, "valor_final": 38848500, "estado": "DISPONIBLE"
   },
   "mz14L06": {
-    "manzana": 14, "lote": 6, "uso_suelo": "MIXTO", "superficie_m2": 7492.29, "precio_por_m2": 2500, "valor_final": 18730725, "estado": "DISPONIBLE"
+    "manzana": 14, "lote": 6, "uso_suelo": "MIXTO", "superficie_m2": 7492.29, "precio_por_m2": 4500, "valor_final": 33715305, "estado": "DISPONIBLE"
   },
   "mz15L01": {
-    "manzana": 15, "lote": 1, "uso_suelo": "COMERCIAL", "superficie_m2": 19384.96, "precio_por_m2": null, "valor_final": null, "estado": "NEGOCIACION"
+    "manzana": 15, "lote": 1, "uso_suelo": "COMERCIAL", "superficie_m2": 19384.96, "precio_por_m2": null, "valor_final": null, "estado": "VENDIDO"
   },
   "mz15L02": {
     "manzana": 15, "lote": 2, "uso_suelo": "MIXTO", "superficie_m2": 11353.52, "precio_por_m2": 2500, "valor_final": 28383800, "estado": "DISPONIBLE"
