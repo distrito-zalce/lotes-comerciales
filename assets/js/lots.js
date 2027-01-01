@@ -43,24 +43,24 @@ const estadoKeyOf = (estado) => {
 
 const STYLES = {
   DEFAULT: {
-    'VENDIDO':          { fillColor: '#6E6E78', fillOpacity: 0.88, strokeColor: '#555560', strokeWeight: 2 },
+    'VENDIDO':          { fillColor: '#D4A017', fillOpacity: 0.85, strokeColor: '#6C5D40', strokeWeight: 2 },
     'NEGOCIACION':      { fillColor: '#A0D2D4', fillOpacity: 0.68, strokeColor: '#5AAAB0', strokeWeight: 2 },
     'DESARROLLO HERSO': { fillColor: '#DCB9AF', fillOpacity: 0.68, strokeColor: '#C9897C', strokeWeight: 2 },
     // Deliberately the lightest fill and the darkest border of the four.
     // DISPONIBLE is the state visitors actually inspect, so its parcel outlines
     // have to be legible. The old #3A5AAD stroke was only a darker shade of the
-    // fill hue, so at 0.68 the border disappeared into it; thinning the fill
-    // alone was not enough, hence the deeper #1E3A8A at 3px.
-    'DISPONIBLE':       { fillColor: '#4A6FD4', fillOpacity: 0.42, strokeColor: '#1E3A8A', strokeWeight: 3 },
+    // fill hue, so at 0.68 the border disappeared into it, hence the deeper
+    // #1E3A8A at 3px. Keep the fill under ~0.65 so that border stays readable.
+    'DISPONIBLE':       { fillColor: '#2F6BFF', fillOpacity: 0.60, strokeColor: '#1E3A8A', strokeWeight: 3 },
   },
   HOVER: {
-    'VENDIDO':          { fillColor: '#82828C', fillOpacity: 0.95, strokeColor: '#333338', strokeWeight: 3 },
+    'VENDIDO':          { fillColor: '#E3B93C', fillOpacity: 0.85, strokeColor: '#6C5D40', strokeWeight: 3 },
     'NEGOCIACION':      { fillColor: '#82C8CD', fillOpacity: 0.88, strokeColor: '#3A8A90', strokeWeight: 3 },
     'DESARROLLO HERSO': { fillColor: '#C89B91', fillOpacity: 0.88, strokeColor: '#A86055', strokeWeight: 3 },
     // Lighter fill than the other states for the same reason as the default,
     // but the border must still escalate: darker and heavier than the 3px
     // #1E3A8A it sits on top of, or hovering would soften the outline.
-    'DISPONIBLE':       { fillColor: '#375ABE', fillOpacity: 0.62, strokeColor: '#14285E', strokeWeight: 4 },
+    'DISPONIBLE':       { fillColor: '#2F6BFF', fillOpacity: 0.75, strokeColor: '#14285E', strokeWeight: 4 },
   },
 };
 
@@ -68,7 +68,7 @@ const SELECTED = { fillColor: '#FFB23C', fillOpacity: 0.85, strokeColor: '#B4530
 
 const BADGES = {
   'DISPONIBLE':       'text-blue-600 border-blue-300',
-  'VENDIDO':          'text-stone-500 border-stone-300',
+  'VENDIDO':          'text-[#8A6508] border-[#D4A017]',
   'NEGOCIACION':      'text-cyan-600 border-cyan-300',
   'DESARROLLO HERSO': 'text-rose-400 border-rose-200',
 };
